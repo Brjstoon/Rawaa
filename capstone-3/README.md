@@ -95,15 +95,24 @@ AI endpoints accept the optional `language` query parameter with `EN` as the def
 
 Message update and delete operations require `senderId` and `senderRole` query parameters so only the original sender can modify the message.
 
-### RoommateController
+
+### AiApartmentController
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/api/v1/roommates/matches/{userId}` | Uses backend eligibility rules and Gemini ranking to return compatible roommate matches. |
-| POST | `/api/v1/roommates/request/{senderId}/{receiverId}` | Sends a roommate request while preventing duplicate and reverse-duplicate pending requests. |
-| PUT | `/api/v1/roommates/accept/{receiverId}/{requestId}` | Accepts a request, links both users, and removes them from the roommate search pool. |
-| PUT | `/api/v1/roommates/reject/{receiverId}/{requestId}` | Rejects a pending roommate request. |
-| PUT | `/api/v1/roommates/dissolve/{userId}` | Dissolves the current roommate relationship and restores roommate availability. |
+| GET | `/api/v1/ai/apartments/review-summary/{apartmentId}` | Generates an AI summary of an apartment's reviews. |
+| GET | `/api/v1/ai/owners/reputation-summary/{ownerId}` | Generates an AI summary of an owner's reputation from tenant reviews. |
+
+AI endpoints accept the optional language query parameter with EN as the default and AR for Arabic output.
+
+### ReviewController
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/v1/reviews/get/apartment/{apartmentId}` | Returns reviews for an apartment. |
+| GET | `/api/v1/reviews/get/user/{userId}` | Returns reviews written by a user. |
+| GET | `/api/v1/reviews/get/owner/{ownerId}` | Returns reviews across an owner's apartments. |
+| GET | `/api/v1/reviews/get/owner-analysis/{ownerId}` | Generates an AI analysis of reviews across an owner's apartments. |
 
 ## Extra Endpoint Count
 
